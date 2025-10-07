@@ -10,7 +10,7 @@
   }
    export const handleChange1 = (e,setData) => {
     const { name, value } = e.target;
-    console.log(name, value+"from signup");
+   
     setData((prevData) => ({
       ...prevData,
       [name]: value,

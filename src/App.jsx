@@ -1,7 +1,7 @@
 import './App.css'
-import Login from './components/outh/login/Login'
-import Signup from './components/outh/sighnup/Signup'
-import Forminput from './components/reuseblecomponents/Forminputreuseble/Forminput'
+
+import AppRoutes from './router/Routes'
+import { ToastContainer } from 'react-toastify';
 
 function App() {
   
@@ -9,8 +9,8 @@ function App() {
 
   return (
     <>
-    {/* <Login/> */}
-    <Signup/>
+    <AppRoutes />
+    <ToastContainer position="top-center" autoClose={3000} />
     </>
       )
 }

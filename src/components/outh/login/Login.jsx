@@ -3,9 +3,14 @@ import { datafun } from '../../helpercode/forminputcode';
 import Usedebounce from '../../coutomhooks/usedebouncehook/Usedebounce';
 import Forminput from '../../reuseblecomponents/Forminputreuseble/Forminput';
 import { handleChange } from '../../helpercode/handelchangeinlogin';
-import { validateForm } from '../../helpercode/validateform';
 
-export default function Login() {
+import { Link } from 'react-router-dom';
+
+import { URL } from '../../helpercode/baseurl';
+
+import { handlesubmit} from '../../coutomhooks/submitform/submitorlogin';
+
+export default  function Login() {
   const [data1, setData] = useState({
     emailorphone: "",
     password: ""
@@ -30,25 +35,9 @@ export default function Login() {
   const handleChange1 = (e) => handleChange(e, setPassword, setEmail);
 
   const data = datafun(data1, handleChange1);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const { emailorphone, password } = data1;
-     const error = validateForm(data1);
-    setErrors(error);
-    if (Object.keys(error).length > 0) {
-    console.log("Validation errors:", error);
-    return;
-    }
-
-    if (email && password) {
-      console.log("Form submitted:", data1);
-      setPassword("");
-      setEmail("");
-    } else {
-      console.log("Please fill all the fields");
-    }
-  };
+  const newurl = `${URL}/login`;
+  
+  const handleSubmit = async (e)=>{ await handlesubmit(e,data1,setEmail,setPassword,setErrors,newurl,"Login successful","/signup");}
 
   return (
     <form
@@ -61,7 +50,7 @@ export default function Login() {
 
       <div>
         {data && data.map((item, ) => (
-          <Forminput data={item}  error={errors[item.name]}/>
+          <Forminput data={item} key={item.name} error={errors[item.name]}/>
         ))}
       </div>
 
@@ -73,7 +62,7 @@ export default function Login() {
       </button>
       <div>
         <p className='text-center mt-4'>
-          Don't have an account? <a href='#' className='text-blue-500'>Sign Up</a>
+          Don't have an account?<Link to="/signup" className='text-blue-500'>Sign Up</Link>
         </p>
 
       </div>
